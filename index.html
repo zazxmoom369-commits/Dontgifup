@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DON'T GIVE UP — Lineup</title>
+    <meta name="description" content="DON'T GIVE UP — รายชื่อสมาชิกแก๊งและช่องทางติดตาม" />
+    <meta property="og:title" content="DON'T GIVE UP — LINEUP" />
+    <meta property="og:description" content="รายชื่อสมาชิกแก๊ง DON'T GIVE UP" />
+    <meta property="og:image" content="assets/dont-logo.png" />
+    <link rel="icon" type="image/png" href="assets/dont-logo.png" />
+    <link rel="apple-touch-icon" href="assets/dont-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="entryScreen" class="entry-screen" aria-label="หน้าเข้าสู่เว็บไซต์">
+      <div class="entry-noise"></div>
+      <div class="entry-content">
+        <img class="entry-logo" data-site-logo src="assets/entry-logo.png" alt="DON'T GIVE UP logo" />
+        <p class="entry-kicker">YOU KNOW GENIUS</p>
+        <h1>DON'T<br /><em>GIVE UP</em></h1>
+        <p class="entry-message">IT'S ABOUT LEARNING TO DANCE IN THE RAIN.</p>
+        <button id="enterLineup" class="enter-button">เข้าสู่รายชื่อแก๊ง <span>→</span></button>
+      </div>
+      <p class="entry-footer">LINEUP / MEMBER DIRECTORY</p>
+    </section>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand">
+          <img class="brand-logo" data-site-logo src="assets/dont-logo.png" alt="DON'T GIVE UP logo" />
+          <div>
+            <p class="eyebrow">DON'T GIVE UP</p>
+            <h1>LINEUP</h1>
+            <p class="subtitle">รายชื่อสมาชิกแก๊ง</p>
+          </div>
+        </div>
+        <div class="member-total"><strong id="activeCount">0</strong><span>สมาชิกปัจจุบัน</span></div>
+      </header>
+
+      <section class="toolbar" aria-label="เครื่องมือจัดการรายชื่อ">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="ค้นหาชื่อสมาชิก..." /></label>
+        <div class="filters" role="group" aria-label="กรองสถานะ">
+          <button class="filter active" data-filter="all">ทั้งหมด</button>
+          <button class="filter" data-filter="active">อยู่ในแก๊ง</button>
+          <button class="filter" data-filter="inactive">ออกจากแก๊ง</button>
+        </div>
+        <button class="add-button" id="addMember">+ เพิ่มสมาชิก</button>
+        <button class="background-button" id="backgroundSettings">◐ ตั้งค่าพื้นหลัง</button>
+        <button class="background-button" id="manageRoles" hidden>จัดการสิทธิ์</button>
+        <button class="background-button" id="accountButton">เข้าสู่ระบบ</button>
+      </section>
+
+      <section id="memberGrid" class="member-grid" aria-live="polite"></section>
+      <p id="emptyState" class="empty-state" hidden>ไม่พบรายชื่อสมาชิก</p>
+    </main>
+
+    <dialog id="memberDialog">
+      <form id="memberForm" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">DON'T GIVE UP</p><h2 id="dialogTitle">เพิ่มสมาชิก</h2></div><button class="icon-button" type="button" id="closeDialog" aria-label="ปิด">×</button></div>
+        <input id="memberId" type="hidden" />
+        <label>ชื่อในแก๊ง<input id="nameInput" required maxlength="40" placeholder="เช่น DON" /></label>
+        <label>ตำแหน่ง / บทบาท<input id="roleInput" maxlength="60" placeholder="เช่น Founder" /></label>
+        <label>โปรไฟล์ (ลิงก์รูปภาพ)<input id="avatarInput" type="url" placeholder="https://..." /></label>
+        <fieldset class="social-fields">
+          <legend>ช่องทางติดตาม</legend>
+          <label>Facebook<input id="facebookInput" type="url" placeholder="https://facebook.com/..." /></label>
+          <label>TikTok<input id="tiktokInput" type="url" placeholder="https://tiktok.com/@..." /></label>
+          <label>Kick<input id="kickInput" type="url" placeholder="https://kick.com/..." /></label>
+        </fieldset>
+        <label class="status-field">สถานะ<select id="statusInput"><option value="active">อยู่ในแก๊ง</option><option value="inactive">ออกจากแก๊ง</option></select></label>
+        <div class="dialog-actions"><button class="cancel-button" type="button" id="cancelDialog">ยกเลิก</button><button class="save-button" type="submit">บันทึกรายชื่อ</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="authDialog">
+      <form id="authForm" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">DON'T GIVE UP</p><h2>เข้าสู่ระบบ</h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="ปิด">×</button></div>
+        <label>อีเมล<input id="emailInput" type="email" required autocomplete="email" /></label>
+        <label>รหัสผ่าน<input id="passwordInput" type="password" required minlength="6" autocomplete="current-password" /></label>
+        <p id="authMessage" class="hint"></p>
+        <div class="dialog-actions"><button id="signUpButton" class="cancel-button" type="button">สมัครบัญชี</button><button class="save-button" type="submit">เข้าสู่ระบบ</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="rolesDialog">
+      <form id="rolesForm" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">OWNER PANEL</p><h2>จัดการสิทธิ์</h2></div><button class="icon-button" type="button" id="closeRoles" aria-label="ปิด">×</button></div>
+        <div id="rolesList" class="roles-list"></div>
+        <div class="dialog-actions"><button class="save-button" type="submit">บันทึกสิทธิ์</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="backgroundDialog">
+      <form id="backgroundForm" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">DON'T GIVE UP</p><h2>ตั้งค่าพื้นหลัง</h2></div><button class="icon-button" type="button" id="closeBackground" aria-label="ปิด">×</button></div>
+        <fieldset class="background-fields">
+          <legend>เลือกธีม</legend>
+          <div class="theme-options">
+            <button type="button" class="theme-option selected" data-theme="cream"><i></i><span>Classic</span></button>
+            <button type="button" class="theme-option" data-theme="dark"><i></i><span>Midnight</span></button>
+            <button type="button" class="theme-option" data-theme="red"><i></i><span>Red Heat</span></button>
+          </div>
+        </fieldset>
+        <label>รูปพื้นหลัง (ลิงก์รูปภาพ)<input id="backgroundImageInput" type="url" placeholder="https://..." /></label>
+        <label>สีตัวอักษรหลัก<input id="textColorInput" type="color" value="#161515" /></label>
+        <label>ภาพหน้าเริ่มต้น (ลิงก์รูปภาพ)<input id="entryImageInput" type="url" placeholder="https://..." /></label>
+        <label>โลโก้แก๊ง (ลิงก์รูปภาพ)<input id="logoInput" type="url" placeholder="https://..." /></label>
+        <label>โลโก้หน้าเข้าเว็บ (ลิงก์รูปภาพ)<input id="entryLogoInput" type="url" placeholder="https://..." /></label>
+        <p class="hint">ใส่ลิงก์รูปเพื่อใช้แทนสีพื้นหลัง หรือเว้นว่างเพื่อใช้ธีมที่เลือก</p>
+        <div class="dialog-actions"><button class="cancel-button" type="button" id="resetBackground">คืนค่าเริ่มต้น</button><button class="save-button" type="submit">บันทึกพื้นหลัง</button></div>
+      </form>
+    </dialog>
+
+    <template id="memberTemplate">
+      <article class="member-card">
+        <div class="avatar-wrap"><img class="avatar" alt="" /><span class="status-dot"></span></div>
+        <div class="member-info"><p class="member-role"></p><h2 class="member-name"></h2><span class="member-status"></span></div>
+        <div class="social-links" aria-label="ช่องทางติดตาม"></div>
+        <div class="card-actions"><button class="edit-button">แก้ไข</button><button class="toggle-button"></button></div>
+      </article>
+    </template>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
